@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highway Chaos — Download</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0d1017; color:#f2f4f8; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { max-width:420px; width:100%; text-align:center; }
+  .logo { font-size:30px; font-weight:800; letter-spacing:.18em; margin-bottom:6px; }
+  .logo span { color:#ffb020; }
+  .tag { color:#8b93a5; font-size:13px; letter-spacing:.08em; margin-bottom:28px; }
+  .msg { font-size:17px; line-height:1.5; margin-bottom:28px; color:#d7dce6; }
+  .btn { display:block; width:100%; padding:15px; border-radius:12px; font-size:15px; font-weight:700;
+         letter-spacing:.06em; text-decoration:none; margin-bottom:12px; }
+  .btn-primary { background:#ffb020; color:#14100a; }
+  .btn-ghost { background:#1c2230; color:#f2f4f8; border:1px solid #2c3548; }
+  .fine { margin-top:18px; font-size:11px; color:#5c6474; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">HIGHWAY <span>CHAOS</span></div>
+  <div class="tag">FREE ON iOS AND ANDROID</div>
+  <div class="msg" id="msg">Taking you to the store…</div>
+  <a class="btn btn-primary" id="btn-ios" href="https://apps.apple.com/app/id6831871241">DOWNLOAD ON THE APP STORE</a>
+  <a class="btn btn-ghost" id="btn-android" href="https://play.google.com/store/apps/details?id=com.we.highwaychaos">GET IT ON GOOGLE PLAY</a>
+  <div class="fine">The black cars never signal.</div>
+</div>
+<script>
+(function(){
+  var APP_STORE = 'https://apps.apple.com/app/id6831871241';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.we.highwaychaos';
+  // Pass any query params (e.g. utm_source) through to the store link.
+  function withParams(url) {
+    var q = location.search;
+    if (!q) return url;
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + q.substring(1);
+  }
+  // Point the fallback buttons at the param-preserving URLs too.
+  document.getElementById('btn-ios').href = withParams(APP_STORE);
+  document.getElementById('btn-android').href = withParams(PLAY);
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var msg = document.getElementById('msg');
+  if (isIOS) {
+    msg.textContent = 'Taking you to the App Store…';
+    location.replace(withParams(APP_STORE));
+  } else if (isAndroid) {
+    msg.textContent = 'Taking you to Google Play…';
+    location.replace(withParams(PLAY));
+  } else {
+    msg.textContent = 'Highway Chaos is free on iOS and Android.';
+  }
+})();
+</script>
+</body>
+</html>
